@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17191d" />
+
+    <title>Update Details | StreamFusion</title>
+
+    <!-- Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme") || "dark";
+
+          document.documentElement.classList.toggle(
+            "dark",
+            savedTheme === "dark",
+          );
+
+          document.documentElement.classList.toggle(
+            "light",
+            savedTheme !== "dark",
+          );
+        } catch (error) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="announcement.css" />
+
+    <!-- Global Theme JavaScript -->
+    <script src="script.js" defer></script>
+
+    <!-- Announcement JavaScript -->
+    <script src="announcement.js" defer></script>
+  </head>
+
+  <body>
+    <div class="detail-page">
+      <!-- TOPBAR -->
+      <header class="detail-topbar">
+        <a
+          class="brand-mark"
+          href="announcements.html"
+          aria-label="StreamFusion announcements"
+        >
+          <span class="brand-symbol">S</span>
+          <span class="brand-name">STREAMFUSION</span>
+        </a>
+
+        <a href="announcements.html" class="back-button">
+          <span aria-hidden="true">←</span>
+          All updates
+        </a>
+      </header>
+
+      <!-- DETAIL CONTENT -->
+      <main id="announcementDetail" class="detail-content" aria-live="polite">
+        <div class="loading-state">Loading announcement…</div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="page-footer detail-footer">
+        <span>© StreamFusion Studio</span>
+
+        <a href="announcements.html" class="footer-link">
+          Browse all updates →
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17191d" />
+
+    <title>What's New | StreamFusion</title>
+
+    <!-- Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme") || "dark";
+
+          document.documentElement.classList.toggle(
+            "dark",
+            savedTheme === "dark",
+          );
+
+          document.documentElement.classList.toggle(
+            "light",
+            savedTheme !== "dark",
+          );
+        } catch (error) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="announcement.css" />
+
+    <!-- Global Theme JavaScript -->
+    <script src="script.js" defer></script>
+
+    <!-- Announcement JavaScript -->
+    <script src="announcement.js" defer></script>
+  </head>
+
+  <body>
+    <div class="announcement-page">
+      <!-- HEADER -->
+      <header class="page-header">
+        <div class="header-copy">
+          <a
+            class="brand-mark"
+            href="index.html"
+            aria-label="StreamFusion dashboard"
+          >
+            <span class="brand-symbol">S</span>
+            <span class="brand-name">STREAMFUSION</span>
+          </a>
+
+          <p class="eyebrow">PRODUCT UPDATES</p>
+
+          <h1>What's New</h1>
+
+          <p class="page-subtitle">
+            The latest features, improvements and fixes in StreamFusion Studio.
+          </p>
+        </div>
+
+        <a href="index.html" class="back-button">
+          <span aria-hidden="true">←</span>
+          Back to Dashboard
+        </a>
+      </header>
+
+      <!-- FILTER TOOLBAR -->
+      <section class="toolbar" aria-label="Announcement filters">
+        <div
+          class="filter-group"
+          role="group"
+          aria-label="Filter announcements"
+        >
+          <button
+            class="filter-btn active"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+            <span id="allCount">0</span>
+          </button>
+
+          <button
+            class="filter-btn"
+            type="button"
+            data-filter="new"
+            aria-pressed="false"
+          >
+            New
+            <span id="newCount">0</span>
+          </button>
+
+          <button
+            class="filter-btn"
+            type="button"
+            data-filter="old"
+            aria-pressed="false"
+          >
+            Older
+            <span id="oldCount">0</span>
+          </button>
+        </div>
+
+        <!-- SEARCH -->
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="announcementSearch"
+            placeholder="Search updates..."
+            autocomplete="off"
+            aria-label="Search announcements"
+          />
+
+          <kbd>⌘ K</kbd>
+        </label>
+      </section>
+
+      <!-- ANNOUNCEMENT CONTENT -->
+      <main>
+        <div class="results-heading">
+          <h2>Product updates</h2>
+
+          <span
+            id="resultsCount"
+            class="results-count"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Announcement List: Rendered by announcement.js -->
+        <section
+          id="announcementList"
+          class="announcement-list"
+          aria-live="polite"
+        ></section>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+
+          <h3>No announcements found</h3>
+
+          <p>Try another search term or select a different filter.</p>
+
+          <button id="resetFilters" class="text-button" type="button">
+            Clear filters
+          </button>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        <span>© StreamFusion Studio</span>
+        <span>You're all caught up.</span>
+      </footer>
+    </div>
+  </body>
+</html>
