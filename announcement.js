@@ -1,183 +1,108 @@
-// announcement.js
+// =====================================================
+// STREAMFUSION ANNOUNCEMENTS
+// Each announcement opens its own HTML article page in a new tab.
+// Existing UI classes, filters, search and theme are preserved.
+// =====================================================
 
 (() => {
   "use strict";
 
-  // =====================================================
-  // ANNOUNCEMENT DATA
-  // =====================================================
-
   const announcements = [
     {
-      id: "ann-001",
+      articleUrl: "./articles/article1/article1.html",
       title: "Welcome to StreamFusion",
       description:
         "Introducing the new StreamFusion experience with a modern interface, improved performance and a better workflow.",
       date: "2026-11-07",
       status: "new",
       category: "Release",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Modern workspace",
-      links: [
-        { title: "What's New", url: "https://www.facebook.com/" },
-        {
-          title: "Getting Started",
-          url: "https://www.youtube.com/watch?v=kGxSyqKbzsc&t=4s",
-        },
-        {
-          title: "View Documentation",
-          url: "https://www.dinamalar.com/",
-        },
-      ],
     },
     {
-      id: "ann-002",
+      articleUrl: "./articles/article2/article2.html",
       title: "Dashboard UI Improvements",
       description:
         "We have improved the dashboard layout with better spacing, modern cards and improved navigation.",
       date: "2026-11-06",
       status: "new",
       category: "Improvements",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Dashboard analytics",
-      links: [
-        {
-          title: "Dashboard Overview",
-          url: "https://www.streamfusion.com/dashboard",
-        },
-        {
-          title: "UI Improvements",
-          url: "https://www.streamfusion.com/ui-improvements",
-        },
-      ],
     },
     {
-      id: "ann-003",
+      articleUrl: "./articles/article3/article3.html",
       title: "Performance Optimization",
       description:
         "Application performance has been optimized to provide a faster and smoother user experience.",
       date: "2026-11-05",
       status: "new",
       category: "Performance",
-      mediaType: "video",
-      mediaUrl:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-      mediaAlt: "Performance update video",
     },
     {
-      id: "ann-004",
+      articleUrl: "./articles/article4/article4.html",
       title: "New Notification Experience",
       description:
         "Stay informed with the improved notification experience and clear announcement updates.",
       date: "2026-11-04",
       status: "new",
       category: "New feature",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Notification update",
     },
     {
-      id: "ann-005",
+      articleUrl: "./articles/article5/article5.html",
       title: "Security Enhancements",
       description:
         "Additional security improvements have been introduced to strengthen application protection.",
       date: "2026-11-03",
       status: "new",
       category: "Security",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Security enhancements",
     },
     {
-      id: "ann-006",
+      articleUrl: "./articles/article6/article6.html",
       title: "New User Experience",
       description:
         "The user experience has been refined with improved navigation and a more consistent interface.",
       date: "2026-11-02",
       status: "new",
       category: "Improvements",
-      mediaType: "video",
-      mediaUrl:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-      mediaAlt: "User experience video",
     },
     {
-      id: "ann-007",
+      articleUrl: "./articles/article7/article7.html",
       title: "Analytics Improvements",
       description:
         "Analytics sections now provide a cleaner presentation of important information.",
       date: "2026-11-01",
       status: "new",
       category: "Improvements",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Analytics",
     },
     {
-      id: "ann-008",
+      articleUrl: "./articles/article8/article8.html",
       title: "System Updates",
       description:
         "Latest system updates are available with improvements to stability and usability.",
       date: "2026-10-31",
       status: "new",
       category: "Maintenance",
-      mediaType: null,
-      mediaUrl: "",
-      mediaAlt: "",
     },
     {
-      id: "ann-009",
+      articleUrl: "./articles/article9/article9.html",
       title: "Previous Dashboard Release",
       description:
         "This release introduced the earlier dashboard experience and initial analytics layout.",
       date: "2026-10-20",
       status: "old",
       category: "Release",
-      mediaType: "image",
-      mediaUrl:
-        "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1400&q=85",
-      mediaAlt: "Previous dashboard",
     },
     {
-      id: "ann-010",
+      articleUrl: "./articles/article10/article10.html",
       title: "Initial StreamFusion Release",
       description:
         "The initial StreamFusion release introduced the core application experience.",
       date: "2026-10-10",
       status: "old",
       category: "Release",
-      mediaType: null,
-      mediaUrl: "",
-      mediaAlt: "",
     },
   ];
-  // Validate announcement IDs once. IDs must be present and unique.
-  const seenAnnouncementIds = new Set();
-  announcements.forEach((item, index) => {
-    const id = String(item.id ?? "").trim();
-    if (!id) {
-      console.error(`Announcement at index ${index} has no ID.`);
-      return;
-    }
-    if (seenAnnouncementIds.has(id)) {
-      console.error(`Duplicate announcement ID: ${id}`);
-    }
-    seenAnnouncementIds.add(id);
-  });
 
-  // =====================================================
-  // COMMON HELPERS
-  // =====================================================
-
+  // Escape dynamic text before inserting it into HTML.
   const escapeHtml = (value = "") => {
-    const htmlEntities = {
+    const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
@@ -185,558 +110,211 @@
       "'": "&#39;",
     };
 
-    return String(value).replace(/[&<>"']/g, (char) => htmlEntities[char]);
+    return String(value).replace(
+      /[&<>"']/g,
+      (character) => entities[character],
+    );
   };
-  const safeMediaUrl = (value) => {
-    try {
-      if (!value) return "";
 
+  // Validate article paths: ./articles/articleN/articleN.html
+  const getArticleUrl = (item) => {
+    const value = String(item?.articleUrl || "").trim();
+    const match = value.match(/^\.\/articles\/article(\d+)\/article\1\.html$/);
+
+    if (!match) {
+      console.error("Invalid article URL:", value);
+      return "";
+    }
+
+    try {
       const url = new URL(value, window.location.href);
 
-      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+      if (url.origin !== window.location.origin) {
+        console.error("Article URL must belong to this website:", value);
+        return "";
+      }
+
+      return url.href;
     } catch (error) {
-      console.error("Invalid media URL:", value, error);
+      console.error("Unable to resolve article URL:", value, error);
       return "";
     }
   };
 
-  const safeExternalUrl = (value) => {
-    try {
-      if (!value) return "";
-      const url = new URL(value, window.location.href);
-      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
-    } catch (error) {
-      console.error("Invalid announcement link:", value, error);
-      return "";
-    }
-  };
-
-  // Render Related Links only when valid links exist.
-  // This markup is used on both the list and detail pages.
-  const getRelatedLinksHtml = (item) => {
-    if (!Array.isArray(item.links) || item.links.length === 0) return "";
-
-    const links = item.links
-      .map((link) => {
-        const url = safeExternalUrl(link?.url);
-        if (!url) return "";
-
-        return `
-          <li>
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(link?.title || "Open link")} →
-            </a>
-          </li>
-        `;
-      })
-      .filter(Boolean);
-
-    if (links.length === 0) return "";
-
-    return `
-      <section class="announcement-related-links" aria-label="Related links">
-        <h3>Related Links</h3>
-        <ul>${links.join("")}</ul>
-      </section>
-    `;
-  };
-
-  const formatDate = (date) => {
+  // Format announcement date.
+  const formatDateParts = (date) => {
     const parsed = new Date(`${date}T00:00:00`);
 
     if (Number.isNaN(parsed.getTime())) {
-      return date || "";
+      return { day: "", month: "" };
     }
 
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    }).format(parsed);
+    return {
+      day: parsed.toLocaleDateString("en-IN", { day: "2-digit" }),
+      month: parsed.toLocaleDateString("en-IN", { month: "short" }),
+    };
   };
 
-  // =====================================================
-  // DETAIL URL
-  // =====================================================
-  function getAnnouncementDetailUrl(id) {
-    const announcementId = String(id ?? "").trim();
-
-    if (!announcementId) {
-      console.error("Announcement ID is missing");
-      return "";
-    }
-
-    const url = new URL("./announcement-detail.html", window.location.href);
-
-    url.searchParams.set("id", announcementId);
-
-    console.log("Generated detail URL:", url.href);
-
-    return url.href;
-  }
-  // =====================================================
-  // MEDIA HTML
-  // =====================================================
-
-  const getMediaMarkup = (item, detail = false) => {
-    const url = safeMediaUrl(item.mediaUrl);
-
-    if (!url || !item.mediaType) {
-      return "";
-    }
-
-    const className = detail ? "detail-media" : "announcement-media";
-
-    const alt = escapeHtml(item.mediaAlt || item.title);
-
-    if (item.mediaType === "video") {
-      return `
-        <div class="${className} media-video">
-          <video
-            controls
-            preload="metadata"
-            playsinline
-            aria-label="${alt}"
-          >
-            <source
-              src="${escapeHtml(url)}"
-              type="video/mp4"
-            >
-            Your browser does not support video playback.
-          </video>
-        </div>
-      `;
-    }
-
-    if (item.mediaType === "image") {
-      return `
-        <div class="${className}">
-          <img
-            src="${escapeHtml(url)}"
-            alt="${alt}"
-            loading="lazy"
-          >
-        </div>
-      `;
-    }
-
-    return "";
-  };
-
-  // =====================================================
-  // ANNOUNCEMENT LIST
-  // =====================================================
-
+  // Required HTML elements.
   const listElement = document.getElementById("announcementList");
 
-  if (listElement) {
-    // Preserve the selected announcement ID when Read More is clicked.
-    if (listElement.dataset.detailNavigationBound !== "true") {
-      listElement.dataset.detailNavigationBound = "true";
-
-      listElement.addEventListener("click", (event) => {
-        const link = event.target.closest("a.read-more[data-announcement-id]");
-        if (!link) return;
-
-        const announcementId = link.dataset.announcementId;
-        if (!announcementId) {
-          console.error("Read More clicked without an announcement ID.");
-          return;
-        }
-
-        event.preventDefault();
-
-        const detailUrl = getAnnouncementDetailUrl(announcementId);
-        if (!detailUrl) return;
-
-        link.href = detailUrl;
-        console.log("Read More clicked. Navigating to:", detailUrl);
-        window.location.href = detailUrl;
-      });
-    }
-
-    let activeFilter = "all";
-
-    const searchInput = document.getElementById("announcementSearch");
-
-    const emptyState = document.getElementById("emptyState");
-
-    const filterButtons = [...document.querySelectorAll(".filter-btn")];
-
-    const allCount = document.getElementById("allCount");
-    const newCount = document.getElementById("newCount");
-    const oldCount = document.getElementById("oldCount");
-
-    const resultsCount = document.getElementById("resultsCount");
-
-    const resetButton = document.getElementById("resetFilters");
-
-    // -----------------------------------------------
-    // CHECK REQUIRED ELEMENTS
-    // -----------------------------------------------
-
-    if (
-      !searchInput ||
-      !emptyState ||
-      !allCount ||
-      !newCount ||
-      !oldCount ||
-      !resultsCount
-    ) {
-      console.error("Announcement list: Required HTML elements are missing.");
-    } else {
-      // -----------------------------------------------
-      // UPDATE COUNTS
-      // -----------------------------------------------
-
-      allCount.textContent = announcements.length;
-
-      newCount.textContent = announcements.filter(
-        (item) => item.status === "new",
-      ).length;
-
-      oldCount.textContent = announcements.filter(
-        (item) => item.status === "old",
-      ).length;
-
-      // -----------------------------------------------
-      // RENDER ANNOUNCEMENTS
-      // -----------------------------------------------
-
-      const renderAnnouncements = () => {
-        const searchTerm = searchInput.value.trim().toLowerCase();
-
-        const filtered = announcements.filter((item) => {
-          const matchesFilter =
-            activeFilter === "all" || item.status === activeFilter;
-
-          const searchable = `
-            ${item.title}
-            ${item.description}
-            ${item.category}
-          `.toLowerCase();
-
-          const matchesSearch = searchable.includes(searchTerm);
-
-          return matchesFilter && matchesSearch;
-        });
-
-        listElement.innerHTML = filtered
-          .map((item) => {
-            const detailUrl = getAnnouncementDetailUrl(item.id);
-
-            const day = new Date(`${item.date}T00:00:00`).toLocaleDateString(
-              "en-IN",
-              {
-                day: "2-digit",
-              },
-            );
-
-            const month = new Date(`${item.date}T00:00:00`).toLocaleDateString(
-              "en-IN",
-              {
-                month: "short",
-              },
-            );
-
-            const statusMarkup =
-              item.status === "new"
-                ? `
-                  <span class="new-indicator">
-                    <span></span> NEW
-                  </span>
-                `
-                : `
-                  <span class="older-label">
-                    OLDER UPDATE
-                  </span>
-                `;
-
-            const thumbnailMarkup =
-              item.mediaUrl && item.mediaType === "image"
-                ? `
-                  <a
-                    class="item-thumb"
-                    href="${escapeHtml(detailUrl)}"
-                    aria-label="View ${escapeHtml(item.title)}"
-                  >
-                    ${getMediaMarkup(item)}
-                  </a>
-                `
-                : "";
-
-            return `
-              <article class="announcement-item">
-
-                <div class="item-date">
-                  <span class="date-day">
-                    ${escapeHtml(day)}
-                  </span>
-
-                  <span class="date-month">
-                    ${escapeHtml(month)}
-                  </span>
-                </div>
-
-                <div class="item-main">
-
-                  <div class="item-meta">
-
-                    <span class="category-label">
-                      ${escapeHtml(item.category || "Update")}
-                    </span>
-
-                    ${statusMarkup}
-
-                  </div>
-
-                  <h3>
-                    <a
-                      href="${escapeHtml(detailUrl)}"
-                    >
-                      ${escapeHtml(item.title)}
-                    </a>
-                  </h3>
-
-                  <p>
-                    ${escapeHtml(item.description)}
-                  </p>
-
-                  ${getRelatedLinksHtml(item)}
-
-                  <a
-                    class="read-more"
-                    href="${escapeHtml(detailUrl)}"
-                    data-announcement-id="${escapeHtml(item.id)}"
-                  >
-                    Read More
-                    <span aria-hidden="true">→</span>
-                  </a>
-
-                </div>
-
-                ${thumbnailMarkup}
-
-              </article>
-            `;
-          })
-          .join("");
-
-        // ---------------------------------------------
-        // EMPTY STATE
-        // ---------------------------------------------
-
-        emptyState.hidden = filtered.length !== 0;
-
-        // ---------------------------------------------
-        // RESULTS COUNT
-        // ---------------------------------------------
-
-        resultsCount.textContent = `${filtered.length} ${
-          filtered.length === 1 ? "update" : "updates"
-        }`;
-      };
-
-      // -----------------------------------------------
-      // FILTER BUTTONS
-      // -----------------------------------------------
-
-      filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          activeFilter = button.dataset.filter || "all";
-
-          filterButtons.forEach((btn) => {
-            const active = btn === button;
-
-            btn.classList.toggle("active", active);
-
-            btn.setAttribute("aria-pressed", String(active));
-          });
-
-          renderAnnouncements();
-        });
-      });
-
-      // -----------------------------------------------
-      // SEARCH
-      // -----------------------------------------------
-
-      searchInput.addEventListener("input", renderAnnouncements);
-
-      // -----------------------------------------------
-      // RESET FILTERS
-      // -----------------------------------------------
-
-      resetButton?.addEventListener("click", () => {
-        searchInput.value = "";
-
-        activeFilter = "all";
-
-        filterButtons.forEach((button) => {
-          const active = button.dataset.filter === "all";
-
-          button.classList.toggle("active", active);
-
-          button.setAttribute("aria-pressed", String(active));
-        });
-
-        renderAnnouncements();
-
-        searchInput.focus();
-      });
-
-      // -----------------------------------------------
-      // KEYBOARD SHORTCUT: CMD / CTRL + K
-      // -----------------------------------------------
-
-      document.addEventListener("keydown", (event) => {
-        if (
-          (event.metaKey || event.ctrlKey) &&
-          event.key.toLowerCase() === "k"
-        ) {
-          event.preventDefault();
-          searchInput.focus();
-        }
-      });
-
-      // Initial render
-      renderAnnouncements();
-    }
+  if (!listElement) {
+    console.error(
+      'Announcement list element "#announcementList" was not found.',
+    );
+    return;
   }
 
-  // =====================================================
-  // ANNOUNCEMENT DETAIL PAGE
-  // =====================================================
+  let activeFilter = "all";
 
-  const detailElement = document.getElementById("announcementDetail");
+  const searchInput = document.getElementById("announcementSearch");
+  const emptyState = document.getElementById("emptyState");
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
+  const allCount = document.getElementById("allCount");
+  const newCount = document.getElementById("newCount");
+  const oldCount = document.getElementById("oldCount");
+  const resultsCount = document.getElementById("resultsCount");
+  const resetButton = document.getElementById("resetFilters");
 
-  if (detailElement) {
-    const params = new URLSearchParams(window.location.search);
-    const id = (params.get("id") || "").trim();
-    console.log("Announcement detail page URL:", window.location.href);
-    console.log("Announcement detail ID:", id);
+  if (
+    !searchInput ||
+    !emptyState ||
+    !allCount ||
+    !newCount ||
+    !oldCount ||
+    !resultsCount
+  ) {
+    console.error("Announcement list: Required HTML elements are missing.");
+    return;
+  }
 
-    // IDs may be strings or numbers. Compare them consistently.
-    const item = id
-      ? announcements.find((entry) => String(entry.id).trim() === id)
-      : null;
+  // Update counters.
+  allCount.textContent = announcements.length;
 
-    // -----------------------------------------------
-    // ANNOUNCEMENT NOT FOUND
-    // -----------------------------------------------
+  newCount.textContent = announcements.filter(
+    (item) => item.status === "new",
+  ).length;
 
-    if (!item) {
-      detailElement.innerHTML = `
-        <div class="empty-state detail-empty">
+  oldCount.textContent = announcements.filter(
+    (item) => item.status === "old",
+  ).length;
 
-          <div class="empty-icon" aria-hidden="true">
-            !
-          </div>
+  // Render announcements.
+  const renderAnnouncements = () => {
+    const searchTerm = searchInput.value.trim().toLowerCase();
 
-          <h2>Announcement not found</h2>
+    const filtered = announcements.filter((item) => {
+      const matchesFilter =
+        activeFilter === "all" || item.status === activeFilter;
 
-          <p>
-            This update may have been removed
-            or the link may be incorrect.
-          </p>
+      const searchable =
+        `${item.title} ${item.description} ${item.category}`.toLowerCase();
 
-          <a
-            class="back-button"
-            href="announcements.html"
-          >
-            ← Browse all updates
-          </a>
+      return matchesFilter && searchable.includes(searchTerm);
+    });
 
-        </div>
-      `;
+    listElement.innerHTML = filtered
+      .map((item) => {
+        const articleUrl = getArticleUrl(item);
+        const { day, month } = formatDateParts(item.date);
 
-      document.title = "Announcement Not Found | StreamFusion";
-    } else {
-      // ---------------------------------------------
-      // UPDATE PAGE TITLE
-      // ---------------------------------------------
+        const statusMarkup =
+          item.status === "new"
+            ? `<span class="new-indicator"><span></span> NEW</span>`
+            : `<span class="older-label">OLDER UPDATE</span>`;
 
-      document.title = `${item.title} | StreamFusion`;
-
-      // ---------------------------------------------
-      // DETAIL STATUS
-      // ---------------------------------------------
-
-      const statusMarkup =
-        item.status === "new"
+        const articleLinkMarkup = articleUrl
           ? `
-            <span class="new-indicator">
-              <span></span> NEW
-            </span>
-          `
+              <a
+                class="read-more"
+                href="${escapeHtml(articleUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                More Info
+                <span aria-hidden="true">→</span>
+              </a>
+            `
           : `
-            <span class="older-label">
-              OLDER UPDATE
-            </span>
-          `;
+              <span class="read-more is-disabled" aria-disabled="true">
+                Article unavailable
+              </span>
+            `;
 
-      // ---------------------------------------------
-      // DETAIL CONTENT
-      // ---------------------------------------------
+        return `
+          <article class="announcement-item">
+            <div class="item-date">
+              <span class="date-day">${escapeHtml(day)}</span>
+              <span class="date-month">${escapeHtml(month)}</span>
+            </div>
 
-      detailElement.innerHTML = `
-        <div class="detail-meta">
+            <div class="item-main">
+              <div class="item-meta">
+                <span class="category-label">
+                  ${escapeHtml(item.category || "Update")}
+                </span>
+                ${statusMarkup}
+              </div>
 
-          <span class="category-label">
-            ${escapeHtml(item.category || "Update")}
-          </span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+              ${articleLinkMarkup}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
 
-          ${statusMarkup}
+    emptyState.hidden = filtered.length !== 0;
 
-          <span class="detail-date">
-            ${escapeHtml(formatDate(item.date))}
-          </span>
+    resultsCount.textContent = `${filtered.length} ${
+      filtered.length === 1 ? "update" : "updates"
+    }`;
+  };
 
-        </div>
+  // Filter buttons.
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter || "all";
 
-        <h1>
-          ${escapeHtml(item.title)}
-        </h1>
+      filterButtons.forEach((filterButton) => {
+        const isActive = filterButton === button;
+        filterButton.classList.toggle("active", isActive);
+        filterButton.setAttribute("aria-pressed", String(isActive));
+      });
 
-        <p class="detail-lead">
-          ${escapeHtml(item.description)}
-        </p>
+      renderAnnouncements();
+    });
+  });
 
-        ${getMediaMarkup(item, true)}
+  // Search.
+  searchInput.addEventListener("input", renderAnnouncements);
 
-        <div class="detail-body">
+  // Reset filters.
+  resetButton?.addEventListener("click", () => {
+    searchInput.value = "";
+    activeFilter = "all";
 
-          <h2>About this update</h2>
+    filterButtons.forEach((button) => {
+      const isActive = button.dataset.filter === "all";
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
 
-          <p>
-            ${escapeHtml(item.description)}
-          </p>
+    renderAnnouncements();
+    searchInput.focus();
+  });
 
-          ${getRelatedLinksHtml(item)}
-
-        </div>
-
-        <div class="detail-bottom">
-
-          <a
-            class="back-button"
-            href="announcements.html"
-          >
-            ← Back to What's New
-          </a>
-
-          <span class="detail-product-label">
-            STREAMFUSION STUDIO
-          </span>
-
-        </div>
-      `;
+  // Ctrl + K / Cmd + K search shortcut.
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      searchInput.focus();
     }
-  }
+  });
 
-  // =====================================================
-  // DEBUG INFORMATION
-  // =====================================================
+  // Initial render.
+  renderAnnouncements();
 
   console.info(`StreamFusion announcements loaded: ${announcements.length}`);
 })();

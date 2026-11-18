@@ -1,0 +1,126 @@
+/* Article styling follows the StreamFusion home-page theme.
+   The home page script.js sets html.dark / html.light and localStorage["theme"]. */
+
+:root {
+  color-scheme: dark;
+  --article-page-bg: #0f172a;
+  --article-card-bg: #1e293b;
+  --article-border: #334155;
+  --article-text: #f8fafc;
+  --article-muted: #94a3b8;
+  --article-accent: #60a5fa;
+  --article-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+html.light {
+  color-scheme: light;
+  --article-page-bg: #f8fafc;
+  --article-card-bg: #ffffff;
+  --article-border: #e2e8f0;
+  --article-text: #0f172a;
+  --article-muted: #64748b;
+  --article-accent: #2563eb;
+  --article-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  background: var(--article-page-bg);
+  transition: background-color 180ms ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  color: var(--article-text);
+  background: var(--article-page-bg);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.article-container {
+  width: min(920px, calc(100% - 36px));
+  margin: 48px auto;
+}
+
+.article-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--article-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article-back-link:hover {
+  text-decoration: underline;
+}
+
+.article-card {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--article-border);
+  border-radius: 18px;
+  background: var(--article-card-bg);
+  box-shadow: var(--article-shadow);
+  transition: color 180ms ease, background-color 180ms ease,
+    border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.article-eyebrow {
+  margin: 0 0 12px;
+  color: var(--article-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.article-title {
+  margin: 0;
+  color: var(--article-text);
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.2;
+}
+
+.article-meta {
+  margin: 14px 0 28px;
+  color: var(--article-muted);
+  font-size: 13px;
+}
+
+.article-content {
+  color: var(--article-text);
+  font-size: 16px;
+}
+
+.article-content p {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .article-container {
+    margin: 24px auto;
+  }
+
+  .article-card {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamFusion article 1">
+  <title>StreamFusion Article 1</title>
+
+  <!-- Read the exact theme preference used by the home page before rendering. -->
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("theme") || "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.classList.toggle("light", theme !== "dark");
+      } catch (error) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="article1.css">
+  <script src="article1.js" defer></script>
+</head>
+<body>
+  <main class="article-container">
+    <a class="article-back-link" href="../../announcements.html">
+      &larr; Back to announcements
+    </a>
+
+    <article class="article-card">
+      <p class="article-eyebrow">StreamFusion Announcement</p>
+      <h1 class="article-title">Article 1 Title</h1>
+      <p class="article-meta">Published by StreamFusion</p>
+
+      <div class="article-content">
+        <p>Replace this sample content with the full content for article 1.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
